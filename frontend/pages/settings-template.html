@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lịch sử Hội thoại đã kết thúc - Live Chat SaaS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .chat-container { height: calc(100vh - 64px); }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418]">
+<header class="flex h-16 items-center justify-between border-b border-solid border-[#e5e7eb] bg-white px-6 dark:border-gray-800 dark:bg-background-dark relative z-10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<svg class="size-8" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Agent Console</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-[#617589] hover:text-primary transition-colors" href="#">Hội thoại</a>
+<a class="text-sm font-semibold text-primary" href="#">Lịch sử (Archives)</a>
+<a class="text-sm font-medium text-[#617589] hover:text-primary transition-colors" href="#">Báo cáo</a>
+<a class="text-sm font-medium text-[#617589] hover:text-primary transition-colors" href="#">Cài đặt</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] text-[#111418] dark:bg-gray-800 dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD49unZI-BXz6V8_igaHSRVvbFgxqxJxyRKmdLrPDnki_jgddPI_0OB6i-Cz3vFX1UYtgAV5OzMmZO51BDvaaIJ60w9y9GugfzWd1yBJCBSXKEKu-tPU_3I5x1FpKUf8jD5sOFq6BB01u3iHmWP9o2Ki2V8IRB9jFyw0YE6koIqoBFWYCIXljz9XWDXLX2EzpA5VSHPRoEYSn9NIYIlkzrjWwb3tlm0SBvZ19zeGUbyJm3voz78q1pDlLI1TNu7t149me8MZDxGyieK');"></div>
+</div>
+</div>
+</header>
+<main class="flex chat-container overflow-hidden">
+<aside class="w-[380px] flex flex-col border-r border-[#e5e7eb] bg-white dark:border-gray-800 dark:bg-background-dark">
+<div class="p-4 space-y-4 border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="flex items-center justify-between">
+<h1 class="text-lg font-bold">Lịch sử Hội thoại</h1>
+</div>
+<div class="space-y-3">
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#617589]">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="w-full h-10 pl-10 pr-4 bg-[#f0f2f4] border-none rounded-lg text-sm focus:ring-2 focus:ring-primary dark:bg-gray-800" placeholder="Tìm kiếm theo tên khách hàng..." type="text"/>
+</div>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<select class="w-full h-9 pl-3 pr-8 bg-[#f0f2f4] border-none rounded-lg text-xs font-semibold text-[#617589] appearance-none focus:ring-primary dark:bg-gray-800">
+<option>Tất cả thời gian</option>
+<option>Hôm nay</option>
+<option>7 ngày qua</option>
+<option>Tháng này</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-lg pointer-events-none">calendar_month</span>
+</div>
+<div class="relative flex-1">
+<select class="w-full h-9 pl-3 pr-8 bg-[#f0f2f4] border-none rounded-lg text-xs font-semibold text-[#617589] appearance-none focus:ring-primary dark:bg-gray-800">
+<option>Tất cả Tag</option>
+<option>Hỏi giá</option>
+<option>Khiếu nại</option>
+<option>Thành công</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-lg pointer-events-none">sell</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<div class="group flex flex-col px-4 py-4 bg-primary/5 border-l-4 border-primary cursor-pointer border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="flex items-center gap-3 mb-2">
+<div class="h-10 w-10 rounded-full bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyKcFWawL7oBPEtEC5w_kkfstzsBfaoP8BC1z3NRExoyM6Rt0bDP8tZGIy-g3-Jk8PsMXO09NVt6MM3vnLzqExBd0Xtebn0XY2iLxYnsRNle_xCgVvrYn4WzeoA8njTakOebElCRbRUw0LZDhEK4xGt2HAQYu8d5yJ-sL5kOcU___qwKD6XsBGONKHBonKDMwpb7Gd6zXt6BJG4lzpPQFS7DDhbyvPZaIipX5j83h7siwt4yTiK9lgbvtpwVB8KtzdfzS_O2esbwkM');"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-bold text-[#111418] truncate">Nguyễn Văn A</p>
+<p class="text-[10px] text-[#617589] font-medium">10/11/2023</p>
+</div>
+<p class="text-xs text-[#617589] truncate">Agent: Tú Anh</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Thành công</span>
+</div>
+</div>
+<div class="group flex flex-col px-4 py-4 hover:bg-[#f0f2f4] dark:hover:bg-gray-800 cursor-pointer transition-colors border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="flex items-center gap-3 mb-2">
+<div class="h-10 w-10 rounded-full bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEt8LAv19jTPhJCHrlIac5ONJt08egNMKljmEbQ-w0zoYQILLG2H5NaddZda34hLeg-zmgG0XlkCUgluA2oUzSbeV0kYYhz2Zc_8BnkVVEOn_n_0kBeGjn4rRXlSUw5O6q5oSVBCO7oTqWTuO0iMfIgYzkPp8qiBViIffk1VzU5l6iZKzYa91Dol_uVYUGYdWnb2W1T2GLKphKMl0k1irqgVlHdipbdLOHJGRV9ezftjjkReyOKMml5FfkXvyyWv5ILk_TeZabSF2z');"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-semibold text-[#111418] truncate">Trần Thị B</p>
+<p class="text-[10px] text-[#617589] font-medium">09/11/2023</p>
+</div>
+<p class="text-xs text-[#617589] truncate">Agent: Minh Hoàng</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1">
+<span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Hỏi giá</span>
+</div>
+</div>
+<div class="group flex flex-col px-4 py-4 hover:bg-[#f0f2f4] dark:hover:bg-gray-800 cursor-pointer transition-colors border-b border-[#e5e7eb] dark:border-gray-800">
+<div class="flex items-center gap-3 mb-2">
+<div class="h-10 w-10 rounded-full bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4pYF_o9arywIUkFq-UTmWvX_6sZ5lCYzRldxh-imSGT3iX_IOgz_LFpROmwcgTcp5fre9sLavaH-c3qogvtMor7oujYa-A80PYFcZUNSkddZ8yzvhtDllpPwHk6k4dvKYcWLVtHo9gfq2AxXYUXjXclvE4vAm-udXFYwClsizKghKipJDBRLYsBVQOAE9q774tuTZvLWWcxKgVes54C3_SIUbPRlafoOdi51TXWTKAGGdJK-zx1yol7AT-NeFxkuc2SxMFqapNZd9');"></div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<p class="text-sm font-semibold text-[#111418] truncate">Lê Văn C</p>
+<p class="text-[10px] text-[#617589] font-medium">08/11/2023</p>
+</div>
+<p class="text-xs text-[#617589] truncate">Agent: Tú Anh</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1">
+<span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Khiếu nại</span>
+</div>
+</div>
+</div>
+</aside>
+<section class="flex-1 flex flex-col bg-white dark:bg-background-dark border-r border-[#e5e7eb] dark:border-gray-800">
+<div class="h-16 flex items-center justify-between px-6 border-b border-[#e5e7eb] dark:border-gray-800 bg-white/80 backdrop-blur-md">
+<div class="flex flex-col">
+<h3 class="font-bold text-[#111418]">Nguyễn Văn A</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-[#617589]">ID: #98234</span>
+<span class="h-1 w-1 rounded-full bg-[#617589]"></span>
+<span class="text-[10px] text-[#617589]">Kết thúc lúc: 10/11/2023 15:30</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-[#f0f2f4] hover:bg-gray-200 rounded-lg text-sm font-bold text-[#111418] transition-all">
+<span class="material-symbols-outlined text-lg">print</span>
+<span>In lịch sử</span>
+</button>
+<button class="p-2 hover:bg-[#f0f2f4] rounded-lg text-[#617589] transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="flex justify-center">
+<span class="text-[10px] uppercase tracking-wider font-bold text-[#617589] bg-[#f0f2f4] px-4 py-1.5 rounded-full dark:bg-gray-800">10 Tháng 11, 2023</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="h-8 w-8 rounded-full bg-cover shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoyX8LOHXvChAtV600-xAmm9AVcqsKkvE9QHNrGFzAVIESdV_TXy6fWDxvi4VylMSy83DTJt2-tpTV1evncPU5uozorMy1tZfZhuvmzvTGmV8y2I1XkZsaWk5NKP3JWGkLPpuJsZ8makTVBbnJ1mOMPj5KBd5OqWRTU9zLR95zmnm_OhZRhQfbEdTrWjJOr5_NtlsgpeJy6L9Mh7QW-OhTmwSDObHijXEaENCFSJobK0rJWKkxDUe6VjmkD9iKKqnEMTqqtncOzcyN');"></div>
+<div class="max-w-[70%]">
+<div class="bg-[#f0f2f4] p-3 rounded-xl rounded-tl-none dark:bg-gray-800">
+<p class="text-sm">Chào bạn, mình đang xem gói Pro nhưng không biết nó có giới hạn số lượng agent không ạ?</p>
+</div>
+<span class="text-[10px] text-[#617589] mt-1 ml-1">10:24 AM</span>
+</div>
+</div>
+<div class="flex items-start gap-3 flex-row-reverse">
+<div class="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-white text-[10px] font-bold shrink-0 shadow-sm">TA</div>
+<div class="max-w-[70%] flex flex-col items-end">
+<div class="bg-primary p-3 rounded-xl rounded-tr-none text-white shadow-sm">
+<p class="text-sm">Chào anh A, gói Pro hiện tại không giới hạn số lượng Agent và hỗ trợ lên đến 10,000 khách hàng mỗi tháng nhé ạ!</p>
+</div>
+<div class="flex items-center gap-1 mt-1 mr-1">
+<span class="text-[10px] text-[#617589]">10:25 AM</span>
+<span class="material-symbols-outlined text-primary text-xs">done_all</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center">
+<div class="flex flex-col items-center gap-1 opacity-60">
+<div class="h-[1px] w-32 bg-[#e5e7eb]"></div>
+<span class="text-[9px] font-bold text-[#617589] uppercase tracking-widest">Hội thoại đã kết thúc</span>
+<div class="h-[1px] w-32 bg-[#e5e7eb]"></div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-yellow-50 border-t border-yellow-200 text-center">
+<p class="text-xs font-bold text-yellow-800 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">info</span>
+                    Hội thoại này đã được đóng. Bạn chỉ có quyền xem nội dung tra cứu.
+                </p>
+</div>
+</section>
+<aside class="w-[320px] flex flex-col bg-[#f8fafc] dark:bg-background-dark overflow-y-auto">
+<div class="p-6 space-y-8">
+<div>
+<h4 class="text-[11px] font-extrabold text-[#617589] uppercase tracking-widest mb-4">Kết quả xử lý</h4>
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm space-y-4 dark:bg-gray-800 dark:border-gray-700">
+<div>
+<p class="text-xs text-[#617589] mb-1">Tag phân loại</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">Thành công</span>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded">Gói Pro</span>
+</div>
+</div>
+<div>
+<p class="text-xs text-[#617589] mb-1">Agent xử lý</p>
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full bg-primary flex items-center justify-center text-white text-[8px] font-bold">TA</div>
+<p class="text-sm font-bold">Tú Anh</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-[11px] font-extrabold text-[#617589] uppercase tracking-widest mb-4">Thông tin khách hàng</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">person</span>
+</div>
+<div>
+<p class="text-[10px] text-[#617589]">Họ tên</p>
+<p class="text-xs font-bold">Nguyễn Văn A</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">mail</span>
+</div>
+<div>
+<p class="text-[10px] text-[#617589]">Email</p>
+<p class="text-xs font-bold truncate">vana.nguyen@example.com</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-[11px] font-extrabold text-[#617589] uppercase tracking-widest mb-4">Thống kê phiên</h4>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white p-3 rounded-xl border border-gray-100 dark:bg-gray-800 dark:border-gray-700">
+<p class="text-[10px] text-[#617589]">Thời lượng</p>
+<p class="text-xs font-bold">12 phút 45s</p>
+</div>
+<div class="bg-white p-3 rounded-xl border border-gray-100 dark:bg-gray-800 dark:border-gray-700">
+<p class="text-[10px] text-[#617589]">Tin nhắn</p>
+<p class="text-xs font-bold">8 tin</p>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-[11px] font-extrabold text-[#617589] uppercase tracking-widest mb-4">Ghi chú từ Agent</h4>
+<div class="bg-white p-4 rounded-xl border border-gray-100 dark:bg-gray-800 dark:border-gray-700 italic">
+<p class="text-xs text-[#111418]">"Khách hàng rất quan tâm đến gói Pro, đã tư vấn kỹ về các tính năng bảo mật. Khách nói sẽ trao đổi lại với sếp và đăng ký trong tuần sau."</p>
+</div>
+</div>
+<button class="w-full py-3 bg-white border border-[#e5e7eb] rounded-xl text-xs font-bold text-primary hover:bg-primary/5 transition-colors dark:bg-gray-800 dark:border-gray-700 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">refresh</span>
+                    Mở lại cuộc hội thoại
+                </button>
+</div>
+</aside>
+</main>
+
+</body></html>
